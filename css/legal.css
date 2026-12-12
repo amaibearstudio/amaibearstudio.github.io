@@ -1,0 +1,31 @@
+:root {
+  --ink: #0f0605; --panel: #1c0b08; --crimson: #9b1712; --vermilion: #d9381e;
+  --gold: #e7b95d; --gold-hi: #fdde76; --text: #f1e6cf; --muted: #b9a684; --line: #4d3320;
+  --f-brush: "Yuji Syuku", serif;
+  --f-body: "Noto Sans JP", "Noto Sans TC", "Noto Sans SC", system-ui, sans-serif;
+}
+html:lang(zh-Hant) { --f-body: "Noto Sans TC", "Noto Sans JP", system-ui, sans-serif; }
+html:lang(zh-Hans) { --f-body: "Noto Sans SC", "Noto Sans JP", system-ui, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(ellipse at 50% 0, #3a1410, var(--ink) 60%) fixed; color: var(--text); font: 16px/1.9 var(--f-body); }
+img { max-width: 100%; height: auto; display: block; }
+a { color: var(--gold-hi); }
+.lg-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .7rem max(16px, calc(50% - 400px)); border-bottom: 1px solid rgba(231,185,93,.3); }
+.lg-logo img { height: 44px; width: auto; }
+.lang-switch { display: flex; border: 1px solid rgba(231,185,93,.5); border-radius: 999px; overflow: hidden; font-size: .75rem; }
+.lang-switch button { all: unset; cursor: pointer; padding: .25rem .65rem; color: var(--muted); }
+.lang-switch button[aria-pressed="true"] { background: var(--gold); color: var(--ink); font-weight: 700; }
+.lang-switch button:focus-visible { outline: 2px solid var(--gold-hi); }
+.lg-main { max-width: 800px; margin: 0 auto; padding: 2rem 16px 3rem; }
+.lg-main h1 { margin: 0 0 .4rem; font: 400 clamp(2rem, 1.6rem + 2vw, 2.8rem)/1.2 var(--f-brush); color: var(--gold-hi); text-shadow: 0 3px 0 #5c0b08; }
+.lg-main h2 { margin: 2rem 0 .4rem; padding-left: .7rem; border-left: 4px solid var(--vermilion); font-size: 1.1rem; }
+.lg-main p { margin: .4rem 0; }
+.meta { color: var(--muted); font-size: .9rem; }
+table { width: 100%; border-collapse: collapse; margin: .6rem 0 1rem; font-size: .95rem; }
+th, td { text-align: left; padding: .55rem .7rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { width: 30%; color: var(--gold); font-weight: 700; }
+.lg-home { margin-top: 2.5rem; }
+.lg-foot { padding: 2rem 16px 2.5rem; border-top: 3px solid var(--crimson); background: #070302; text-align: center; color: var(--muted); font-size: .82rem; }
+.lg-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin-bottom: .8rem; }
+.lg-foot a { color: var(--muted); text-decoration: none; }
+.lg-foot a:hover { color: var(--gold-hi); text-decoration: underline; }

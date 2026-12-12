@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ふうしんぼう（瘋神榜）公式サイト｜漢字キャラが動く！暴れる！</title>
+<meta name="description" content="封神演義の英雄たちが漢字の姿で戦うタワーディフェンス『ふうしんぼう』公式サイト。事前登録受付予定。">
+<meta property="og:title" content="ふうしんぼう（瘋神榜）公式サイト">
+<meta property="og:description" content="漢字キャラが動く！暴れる！封神演義のタワーディフェンス。">
+<meta property="og:image" content="img/keyart.webp">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Noto+Sans+JP:wght@400;700;900&family=Noto+Sans+SC:wght@400;700;900&family=Noto+Sans+TC:wght@400;700;900&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<link rel="icon" href="img/icon.webp" type="image/webp">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preload" as="image" href="img/bg_red.webp">
+</head>
+<body>
+
+<header class="site-header" id="top">
+  <a href="#top" aria-label="ふうしんぼう"><img class="mark" data-logo src="img/logo.webp" alt="瘋神榜" width="900" height="460"></a>
+  <nav class="site-nav" aria-label="Main">
+    <a href="#prereg">PRE-REGISTER</a><a href="#movie">MOVIE</a><a href="#features">FEATURES</a>
+    <a href="#characters">CHARACTER</a><a href="#arms">ARMS</a><a href="#guide">GUIDE</a><a href="#news">NEWS</a><a href="#faq">FAQ</a>
+  </nav>
+  <div class="lang-switch" role="group" aria-label="Language">
+    <button type="button" data-set-lang="ja" aria-pressed="true">日本語</button>
+    <button type="button" data-set-lang="zh-Hant" aria-pressed="false">繁中</button>
+    <button type="button" data-set-lang="zh-Hans" aria-pressed="false">简中</button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" aria-labelledby="hero-catch">
+    <div class="hero__bg" aria-hidden="true"></div>
+    <div class="hero__art" aria-hidden="true"></div>
+    <div class="hero__inner">
+      <img class="hero__logo" data-logo src="img/logo.webp" alt="瘋神榜 ふうしんぼう" width="900" height="460" fetchpriority="high">
+      <h1 class="hero__catch" id="hero-catch" data-i18n="hero.catch">漢字キャラが<br>動く！暴れる！</h1>
+      <p class="hero__sub" data-i18n="hero.sub">封神演義の英雄たちが、漢字の姿で戦場へ。二文字そろえば、神が目覚める――縦持ちタワーディフェンス。</p>
+      <div class="hero__cta">
+        <a class="btn" href="#prereg" data-i18n="cta.prereg">事前登録する</a>
+        <a class="btn btn--ghost" href="#movie" data-i18n="cta.movie">PVを見る</a>
+      </div>
+      <div class="stores" aria-label="App stores">
+        <span class="store-badge">App Store<b>iPhone</b><small data-i18n="store.soon">近日公開</small></span>
+        <span class="store-badge">Google Play<b>Android</b><small data-i18n="store.soon">近日公開</small></span>
+      </div>
+    </div>
+    <span class="scroll-cue" aria-hidden="true">SCROLL</span>
+  </section>
+
+  <section class="section prereg" id="prereg" aria-labelledby="prereg-h">
+    <div class="section__inner">
+      <div class="heading heading--center reveal">
+        <span class="heading__en">PRE-REGISTRATION</span>
+        <h2 class="heading__jp" id="prereg-h" data-i18n="prereg.title">事前登録受付中</h2>
+      </div>
+      <div class="prereg__panel reveal">
+        <span class="prereg__corner prereg__corner--tl" aria-hidden="true"></span>
+        <span class="prereg__corner prereg__corner--br" aria-hidden="true"></span>
+        <ol class="milestones" aria-label="Milestones">
+          <span class="milestones__bar" aria-hidden="true"></span>
+          <li><span class="seal">1万</span><b data-i18n="ms.1">報酬A</b><span data-i18n="ms.tbd">内容調整中</span></li>
+          <li><span class="seal">3万</span><b data-i18n="ms.2">報酬B</b><span data-i18n="ms.tbd">内容調整中</span></li>
+          <li><span class="seal">5万</span><b data-i18n="ms.3">報酬C</b><span data-i18n="ms.tbd">内容調整中</span></li>
+          <li><span class="seal">10万</span><b data-i18n="ms.4">報酬D</b><span data-i18n="ms.tbd">内容調整中</span></li>
+        </ol>
+        <form class="prereg__form" id="prereg-form" novalidate>
+          <label for="email" data-i18n="form.label">メールアドレスで事前登録（配信開始時にお知らせします）</label>
+          <div class="field">
+            <input id="email" type="email" name="email" autocomplete="email" required placeholder="mail@example.com">
+            <button class="btn" type="submit" data-i18n="form.submit">登録する</button>
+          </div>
+          <label class="consent"><input type="checkbox" name="consent" required>
+            <span data-i18n="form.consent">配信開始・テスト募集のお知らせをメールで受け取ることに同意します（プライバシーポリシーに基づき管理し、いつでも配信停止できます）。</span></label>
+          <p class="form-note" role="status" aria-live="polite"></p>
+        </form>
+        <div class="prereg__other">
+          <strong data-i18n="prereg.other">そのほかの登録方法</strong>
+          <ul>
+            <li data-i18n="prereg.store">Google Play 事前登録／App Store 予約注文<span class="placeholder-tag">準備中</span></li>
+            <li data-i18n="prereg.follow">公式X（@AmaiBearStudio）をフォローして最新情報をチェック</li>
+            <li data-i18n="prereg.test">クローズドテスト参加者には限定アイテムをプレゼント予定<span class="placeholder-tag">調整中</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section movie" id="movie" aria-labelledby="movie-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">MOVIE</span><h2 class="heading__jp" id="movie-h" data-i18n="movie.title">実機プレイ映像</h2></div>
+      <div class="movie__grid reveal">
+        <figure class="movie__item" data-clip="boss"><video preload="none" playsinline controls></video><span class="movie__play" aria-hidden="true"></span><figcaption data-i18n="movie.boss">ボス戦</figcaption></figure>
+        <figure class="movie__item" data-clip="fight"><video preload="none" playsinline controls></video><span class="movie__play" aria-hidden="true"></span><figcaption data-i18n="movie.fight">通常バトル</figcaption></figure>
+        <figure class="movie__item" data-clip="ch7"><video preload="none" playsinline controls></video><span class="movie__play" aria-hidden="true"></span><figcaption data-i18n="movie.ch7">魔の第七陣</figcaption></figure>
+      </div>
+      <p class="movie__note" data-i18n="movie.note">※開発中の実機映像です。</p>
+    </div>
+  </section>
+
+  <section class="section features" id="features" aria-labelledby="feat-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">FEATURES</span><h2 class="heading__jp" id="feat-h" data-i18n="feat.title">ゲームの特徴</h2></div>
+
+      <div class="feature-list">
+      <article class="feature reveal">
+        <div class="feature__shot"><span class="feature__no">01</span><img data-shot="nezha" alt="" width="640" height="1137" loading="lazy"></div>
+        <div class="feature__text" data-mark="覚"><span class="feature__tag">AWAKEN</span><h3 class="feature__title" data-i18n="f1.t">二文字そろえば、神が目覚める</h3><p class="feature__body" data-i18n="f1.b">「哪」と「吒」を隣に並べると、哪吒が三頭八臂に覚醒。どの字をどこに置くか――配置ひとつで戦況が変わる。</p></div>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__shot"><span class="feature__no">02</span><img data-shot="artifact" alt="" width="640" height="1137" loading="lazy"></div>
+        <div class="feature__text" data-mark="宝"><span class="feature__tag">ARTIFACT</span><h3 class="feature__title" data-i18n="f2.t">宝貝、全40種</h3><p class="feature__body" data-i18n="f2.b">撃鼓雷動から老君の煉瓦まで、封神演義の宝貝が40種。どれを持ち込むかで戦い方が変わる。</p></div>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__shot"><span class="feature__no">03</span><img data-shot="boss" alt="" width="640" height="1137" loading="lazy"></div>
+        <div class="feature__text" data-mark="天"><span class="feature__tag">BOSS</span><h3 class="feature__title" data-i18n="f3.t">第八陣、天が敵に味方する</h3><p class="feature__body" data-i18n="f3.b">ボスの登場順は毎回ランダム。ただし第八陣のボスは「蒼天の祝福」持ち。HPが半分を切ると、敵全員が最大HPの30%を回復する。</p></div>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__shot"><span class="feature__no">04</span><img data-shot="rank" alt="" width="640" height="1137" loading="lazy"></div>
+        <div class="feature__text" data-mark="階"><span class="feature__tag">RANK</span><h3 class="feature__title" data-i18n="f4.t">毎週集計、軍階を守り抜け</h3><p class="feature__body" data-i18n="f4.b">軍階は毎週集計。守り切れなければ1〜2段階ダウン。士から王へ、腕一本で昇り詰めろ。</p></div>
+      </article>
+      <article class="feature reveal">
+        <div class="feature__shot"><span class="feature__no">05</span><img data-shot="army" alt="" width="640" height="1137" loading="lazy"></div>
+        <div class="feature__text" data-mark="戦"><span class="feature__tag">CHALLENGE</span><h3 class="feature__title" data-i18n="f5.t">挑戦コードで真剣勝負</h3><p class="feature__body" data-i18n="f5.b">同じ挑戦コードなら、友達とまったく同じ一戦に挑める。対戦相手はAI。スコアで腕を競え。</p></div>
+      </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section chars" id="characters" aria-labelledby="char-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">CHARACTER</span><h2 class="heading__jp" id="char-h" data-i18n="char.title">英雄たち</h2></div>
+      <div class="chars__stage reveal">
+        <div class="chars__glyphs" aria-hidden="true"><img alt="" width="360" height="360"><img alt="" width="360" height="360"></div>
+        <div class="chars__info" aria-live="polite">
+          <span class="chars__rarity"></span>
+          <h3 class="chars__name"></h3>
+          <span class="chars__skill"></span>
+        </div>
+      </div>
+      <ul class="chars__list reveal" role="tablist" aria-label="Heroes"></ul>
+
+      <div class="bosses reveal">
+        <h3 class="bosses__title">BOSS</h3>
+        <div class="bosses__strip" tabindex="0" aria-label="Bosses"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--paper arms" id="arms" aria-labelledby="arms-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">WEAPON &amp; ARTIFACT</span><h2 class="heading__jp" id="arms-h" data-i18n="arms.title">武器と宝貝</h2></div>
+      <div class="arms__grid reveal">
+        <article class="arm arm--secret"><div><h4>？？？</h4><p data-i18n="arms.secret">残る宝貝は、ゲームの中で。<br>全40種、毎週少しずつ公開予定。</p></div></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section story" id="story" aria-labelledby="story-h">
+    <div class="section__inner">
+      <div class="heading heading--center reveal"><span class="heading__en">STORY</span><h2 class="heading__jp" id="story-h" data-i18n="story.title">物語</h2></div>
+      <p class="story__text reveal" data-i18n="story.body">殷と周が天下を争った『封神演義』の時代。<br>英雄たちは、なぜか<strong>漢字</strong>の姿で戦場に降り立った。<br>二文字がそろえば、神が目覚める。<br>紂王の軍勢を退け、天下を取れ。</p>
+    </div>
+  </section>
+
+  <section class="section" id="guide" aria-labelledby="guide-h" style="background: var(--ink-2)">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">GUIDE</span><h2 class="heading__jp" id="guide-h" data-i18n="guide.title">攻略</h2></div>
+      <div class="guide__grid reveal">
+        <article class="guide-card"><h4 data-i18n="g1.t">はじめての布陣</h4><p data-i18n="g1.b">太鼓で字を引き、合成して、並べる。最初の10分で覚える基本。</p><span class="soon">COMING SOON</span></article>
+        <article class="guide-card"><h4 data-i18n="g2.t">覚醒の組み合わせ表</h4><p data-i18n="g2.b">どの二文字を並べると覚醒するのか。公開済みの英雄から順次掲載。</p><span class="soon">COMING SOON</span></article>
+        <article class="guide-card"><h4 data-i18n="g3.t">第八陣ボス対策</h4><p data-i18n="g3.b">「蒼天の祝福」が発動する前に、どう削り切るか。</p><span class="soon">COMING SOON</span></article>
+        <article class="guide-card"><h4 data-i18n="g4.t">軍階を守るコツ</h4><p data-i18n="g4.b">毎週集計で落ちないための立ち回り。</p><span class="soon">COMING SOON</span></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="news" aria-labelledby="news-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">NEWS</span><h2 class="heading__jp" id="news-h" data-i18n="news.title">お知らせ</h2></div>
+      <ul class="news__list reveal">
+        <li><span class="news__date">2026.12.xx</span><span class="news__cat" data-i18n="news.cat">お知らせ</span><span data-i18n="news.1">公式サイトをオープンしました。</span></li>
+        <li><span class="news__date">2026.12.xx</span><span class="news__cat" data-i18n="news.cat">お知らせ</span><span data-i18n="news.2">クローズドテスト参加者の募集を予定しています。</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--paper faq" id="faq" aria-labelledby="faq-h">
+    <div class="section__inner">
+      <div class="heading reveal"><span class="heading__en">FAQ</span><h2 class="heading__jp" id="faq-h" data-i18n="faq.title">よくある質問</h2></div>
+      <div class="reveal">
+        <details><summary data-i18n="q1">課金はありますか？</summary><p data-i18n="a1">アプリ内課金はありません。報酬広告は、ご自身で視聴を選んだときだけ再生されます。</p></details>
+        <details><summary data-i18n="q2">対応端末は？</summary><p data-i18n="a2">iPhone と Android に対応予定です。詳しい動作環境は配信前にお知らせします。</p></details>
+        <details><summary data-i18n="q3">データはどこに保存されますか？</summary><p data-i18n="a3">アカウント登録は不要で、進行状況はお使いの端末内に保存されます。</p></details>
+        <details><summary data-i18n="q4">対戦相手は人ですか？</summary><p data-i18n="a4">対戦相手はAIです。挑戦コードを使うと、友達と同じ一戦でスコアを比べられます。</p></details>
+        <details><summary data-i18n="q5">テストに参加するには？</summary><p data-i18n="a5">クローズドテストの募集は、このサイトと公式Xでお知らせします。</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <img class="mark" data-logo src="img/logo.webp" alt="瘋神榜" width="900" height="460" loading="lazy">
+  <div class="social">
+    <a href="https://www.facebook.com/profile.php?id=61597517786809" aria-label="Facebook" rel="noopener" target="_blank">f</a>
+    <a href="https://x.com/AmaiBearStudio" aria-label="X" rel="noopener" target="_blank">𝕏</a>
+    <a href="https://www.youtube.com/@AmaiBearStudio" aria-label="YouTube" rel="noopener" target="_blank">▶</a>
+    <a href="https://www.instagram.com/amaibearstudio/" aria-label="Instagram" rel="noopener" target="_blank">IG</a>
+    <a href="https://www.threads.com/@amaibearstudio" aria-label="Threads" rel="noopener" target="_blank">@</a>
+  </div>
+  <nav class="legal" aria-label="Legal">
+    <a href="privacy.html" data-i18n="l.privacy">プライバシーポリシー</a>
+    <a href="terms.html" data-i18n="l.terms">利用規約</a>
+    <a href="ads.html" data-i18n="l.ads">広告について</a>
+    <a href="delete.html" data-i18n="l.delete">データ削除</a>
+    <a href="support.html" data-i18n="l.support">サポート</a>
+    <a href="env.html" data-i18n="l.env">動作環境</a>
+    <a href="press.html" data-i18n="l.press">プレスキット</a>
+  </nav>
+  <p>© 2026 AmaiBear Studio</p>
+</footer>
+
+<a class="btn float-cta" href="#prereg" data-i18n="cta.prereg">事前登録する</a>
+
+<script src="js/data.js" defer></script>
+<script src="js/i18n.js" defer></script>
+<script src="js/site.js" defer></script>
+</body>
+</html>

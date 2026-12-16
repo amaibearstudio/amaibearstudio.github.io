@@ -8,9 +8,9 @@ const SHOT = { ja: "ja", "zh-Hant": "zh", "zh-Hans": "zh" };       // gameplay c
 const VIDEO = { ja: "ja", "zh-Hant": "zh", "zh-Hans": "zh" };
 const LOGO = { ja: "img/logo.webp", "zh-Hant": "img/logo.webp", "zh-Hans": "img/logo_hans.webp" };
 const UI = {
-  ja: { skill: "スキル", formOk: "事前登録ありがとうございます！配信開始時にメールでお知らせします。", formBad: "メールアドレスと同意のチェックをご確認ください。", formFail: "送信できませんでした。時間をおいて再度お試しください。" },
-  "zh-Hant": { skill: "技能", formOk: "預約成功！上架時會寄 Email 通知你。", formBad: "請確認 Email 與同意勾選。", formFail: "送出失敗，請稍後再試。" },
-  "zh-Hans": { skill: "技能", formOk: "预约成功！上架时会寄 Email 通知你。", formBad: "请确认 Email 与同意勾选。", formFail: "提交失败，请稍后再试。" },
+  ja: { skill: "スキル", prev: "前へ", next: "次へ", sending: "送信中…", formOk: "登録リクエストを送信しました。", formBad: "メールアドレスと同意のチェックをご確認ください。", formFail: "送信できませんでした。時間をおいて再度お試しください。" },
+  "zh-Hant": { skill: "技能", prev: "上一則", next: "下一則", sending: "傳送中…", formOk: "已送出預約申請。", formBad: "請確認 Email 與同意勾選。", formFail: "送出失敗，請稍後再試。" },
+  "zh-Hans": { skill: "技能", prev: "上一条", next: "下一条", sending: "提交中…", formOk: "已提交预约申请。", formBad: "请确认 Email 与同意勾选。", formFail: "提交失败，请稍后再试。" },
 };
 // Weapons are not in the artifact locale files, so their copy lives here.
 const WEAPONS = [
@@ -29,31 +29,58 @@ const PREREG_FORM = {
 };
 const COUNTRY_LANG = { JP: "ja", TW: "zh-Hant", HK: "zh-Hant", MO: "zh-Hant", CN: "zh-Hans", SG: "zh-Hans", MY: "zh-Hans" };
 
+const pages = [];
 const JA = {};
+const jaTitle = document.title;
+const description = document.querySelector('meta[name="description"]');
+const jaDescription = description.content;
 let lang = "ja";
 let currentHero = 0;
 
 function applyLang(next) {
   lang = LANGS.includes(next) ? next : "ja";
   document.documentElement.lang = lang;
+  const dict = lang === "zh-Hant" ? ZH_HANT : lang === "zh-Hans" ? ZH_HANS : null;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    const key = el.dataset.i18n;
+    const key = el.getAttribute("data-i18n");
     if (!(key in JA)) JA[key] = el.innerHTML;
-    const dict = lang === "zh-Hant" ? ZH_HANT : lang === "zh-Hans" ? ZH_HANS : null;
     el.innerHTML = dict && key in dict ? dict[key] : JA[key];
   });
+  const title = { ja: jaTitle, "zh-Hant": "瘋神榜官網｜封神演義直式塔防手遊", "zh-Hans": "疯神榜官网｜封神演义直式塔防手游" };
+  document.title = title[lang];
+  description.content = lang === "ja" ? jaDescription :
+    document.querySelector(".hero__sub").textContent + document.querySelector("#prereg-h").textContent + "。";
+  document.querySelectorAll('a[href$=".html"], a[href*=".html?lang="]').forEach((a) => {
+    a.setAttribute("href", a.getAttribute("href").split("?")[0] + "?lang=" + lang);
+  });
+  const note = document.querySelector(".form-note");
+  if (note.dataset.status) note.textContent = UI[lang][note.dataset.status];
   document.querySelectorAll("[data-set-lang]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.setLang === lang)));
-  document.querySelectorAll("img[data-logo]").forEach((img) => { img.src = LOGO[lang]; });
-  document.querySelectorAll("img[data-shot]").forEach((img) => { img.src = `img/f/${img.dataset.shot}_${SHOT[lang]}.webp`; });
+  document.querySelectorAll("img[data-logo]").forEach((img) => {
+    img.src = LOGO[lang];
+    img.alt = lang === "ja" ? "ふうしんぼう（瘋神榜）" : lang === "zh-Hant" ? "瘋神榜" : "疯神榜";
+  });
+  document.querySelectorAll("img[data-shot]").forEach((img) => {
+    img.alt = img.closest(".feature").querySelector("h3").textContent;
+    img.src = `img/f/${img.dataset.shot}_${SHOT[lang]}.webp`;
+  });
   document.querySelectorAll(".movie__item").forEach((fig) => {
     const v = fig.querySelector("video");
-    v.poster = `video/${fig.dataset.clip}_${VIDEO[lang]}.webp`;
-    if (v.dataset.loaded) { v.pause(); v.removeAttribute("src"); v.load(); delete v.dataset.loaded; fig.classList.remove("is-playing"); }
+    if (fig.dataset.near) v.poster = `video/${fig.dataset.clip}_${VIDEO[lang]}.webp`;
+    if (v.dataset.loaded) {
+      v.pause();
+      v.controls = false;
+      v.removeAttribute("src");
+      v.load();
+      delete v.dataset.loaded;
+      fig.classList.remove("is-playing");
+    }
   });
   renderHeroList();
   selectHero(currentHero);
   renderBosses();
   renderArms();
+  pages.forEach((refresh) => refresh());
 }
 
 function renderHeroList() {
@@ -63,9 +90,8 @@ function renderHeroList() {
     const li = document.createElement("li");
     const b = document.createElement("button");
     b.type = "button";
-    b.setAttribute("role", "tab");
     b.textContent = h.name[lang];
-    b.setAttribute("aria-selected", String(i === currentHero));
+    b.setAttribute("aria-pressed", String(i === currentHero));
     b.addEventListener("click", () => selectHero(i));
     li.append(b);
     list.append(li);
@@ -76,22 +102,20 @@ function selectHero(i) {
   currentHero = i;
   const h = GAME.heroes[i];
   document.querySelectorAll(".chars__glyphs img").forEach((img, k) => {
-    const fresh = img.cloneNode();   // replacing the node restarts the entrance animation
-    fresh.src = `img/h/${h.id}_${ASSET[lang]}_${k ? "b" : "a"}.webp`;
-    img.replaceWith(fresh);
+    img.src = `img/h/${h.id}_${ASSET[lang]}_${k ? "b" : "a"}.webp`;
   });
   document.querySelector(".chars__name").textContent = h.name[lang];
   document.querySelector(".chars__skill").textContent = `${UI[lang].skill}｜${h.skill[lang]}`;
   document.querySelector(".chars__rarity").textContent = h.rarity;
-  document.querySelectorAll(".chars__list button").forEach((btn, k) => btn.setAttribute("aria-selected", String(k === i)));
+  document.querySelectorAll(".chars__list button").forEach((btn, k) => btn.setAttribute("aria-pressed", String(k === i)));
 }
 
 function renderBosses() {
   document.querySelector(".bosses__strip").innerHTML = GAME.bosses.map((b) => `
     <article class="boss">
-      <img src="img/b/${b.id}_${ASSET[lang]}.webp" alt="${b.name[lang]}" width="1100" height="477" decoding="async">
-      <h4>${b.name[lang]}</h4><span class="skill">${UI[lang].skill}｜${b.skill[lang]}</span>
-      <p>「${b.line[lang]}」</p>
+      <img src="img/b/${b.id}_${ASSET[lang]}.webp" alt="${b.name[lang]}" width="1100" height="477" loading="lazy" decoding="async">
+      <div><h4>${b.name[lang]}</h4><span class="skill">${UI[lang].skill}｜${b.skill[lang]}</span>
+      <p>「${b.line[lang]}」</p></div>
     </article>`).join("");
 }
 
@@ -112,15 +136,65 @@ function renderArms() {
   });
 }
 
-function setupMovies() {
+// Keep all panels in the document. Only the compact movie layout needs paging.
+function setupPager(selector, compactOnly = false) {
+  const list = document.querySelector(selector);
+  const wide = matchMedia("(min-width: 700px)");
+  const controls = document.createElement("div");
+  controls.className = "pager";
+  controls.innerHTML = '<button type="button"></button><span></span><button type="button"></button>';
+  const [prev, next] = controls.querySelectorAll("button");
+  list.after(controls);
+  let index = 0;
+  function refresh(delta = 0) {
+    const count = list.children.length;
+    const showAll = compactOnly && wide.matches;
+    controls.hidden = showAll;
+    index = (index + delta + count) % count;
+    Array.from(list.children).forEach((item, i) => {
+      item.hidden = !showAll && i !== index;
+      if (item.hidden && compactOnly) item.querySelector("video").pause();
+    });
+    controls.querySelector("span").textContent = (index + 1) + " / " + count;
+    prev.setAttribute("aria-label", UI[lang].prev);
+    next.setAttribute("aria-label", UI[lang].next);
+  }
+  prev.addEventListener("click", () => refresh(-1));
+  next.addEventListener("click", () => refresh(1));
+  if (compactOnly) wide.addEventListener("change", () => refresh());
+  pages.push(refresh);
+  refresh();
+}
+
+function setupMedia() {
+  const near = new IntersectionObserver((entries) => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      near.unobserve(target);
+      if (!target.dataset.clip) {
+        target.classList.add("is-near");
+        continue;
+      }
+      target.dataset.near = "1";
+      target.querySelector("video").poster = `video/${target.dataset.clip}_${VIDEO[lang]}.webp`;
+    }
+  }, { rootMargin: "250px" });
+  document.querySelectorAll(".story, .prereg").forEach((section) => near.observe(section));
   document.querySelectorAll(".movie__item").forEach((fig) => {
     const v = fig.querySelector("video");
-    fig.addEventListener("click", () => {
-      if (v.dataset.loaded) return;
+    near.observe(fig);
+    fig.querySelector("button").addEventListener("click", () => {
       v.src = `video/${fig.dataset.clip}_${VIDEO[lang]}.mp4`;
+      v.controls = true;
       v.dataset.loaded = "1";
       fig.classList.add("is-playing");
-      v.play().catch(() => { /* autoplay refused: the native controls stay visible for a manual tap */ });
+      v.focus();
+      v.play().catch(() => { /* Native controls remain available. */ });
+    });
+    v.addEventListener("play", () => {
+      document.querySelectorAll(".movie video").forEach((other) => {
+        if (other !== v) other.pause();
+      });
     });
   });
 }
@@ -128,36 +202,70 @@ function setupMovies() {
 function setupForm() {
   const form = document.getElementById("prereg-form");
   const note = form.querySelector(".form-note");
+  const submit = form.querySelector("button[type=submit]");
+  const report = (key) => {
+    note.dataset.status = key;
+    note.textContent = UI[lang][key];
+  };
+  submit.disabled = false;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
-    const ok = form.email.validity.valid && form.consent.checked;
-    if (!ok) { note.textContent = UI[lang].formBad; return; }
+    if (submit.disabled) return;
+    if (!form.email.validity.valid || !form.consent.checked) {
+      report("formBad");
+      (form.email.validity.valid ? form.consent : form.email).focus();
+      return;
+    }
     const body = new URLSearchParams({
       [PREREG_FORM.email]: form.email.value.trim(),
       [PREREG_FORM.lang]: lang,
       [PREREG_FORM.consent]: "yes " + new Date().toISOString(),
     });
-    form.querySelector("button[type=submit]").disabled = true;
-    // Google Forms answers cross-origin posts opaquely (no-cors), so success is assumed once the request leaves.
+    submit.disabled = true;
+    report("sending");
+    // An opaque response confirms the request was sent, not that Google accepted it.
     fetch(PREREG_FORM.action, { method: "POST", mode: "no-cors", body })
-      .then(() => { note.textContent = UI[lang].formOk; form.reset(); })
-      .catch(() => { note.textContent = UI[lang].formFail; })
-      .finally(() => { form.querySelector("button[type=submit]").disabled = false; });
+      .then(() => { report("formOk"); form.reset(); })
+      .catch(() => report("formFail"))
+      .finally(() => { submit.disabled = false; });
   });
 }
 
-function setupScrollEffects() {
-  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
-    if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
-  }), { threshold: 0.12 });
-  document.querySelectorAll(".reveal").forEach((el) => io.observe(el));
+function setupHeader() {
+  const toggle = document.querySelector(".menu-toggle");
+  const nav = document.querySelector(".site-nav");
+  const close = () => toggle.setAttribute("aria-expanded", "false");
+  toggle.addEventListener("click", () => {
+    toggle.setAttribute("aria-expanded", String(toggle.getAttribute("aria-expanded") !== "true"));
+  });
+  document.addEventListener("click", (e) => { if (!toggle.contains(e.target)) close(); });
+  document.addEventListener("focusin", (e) => {
+    if (!nav.contains(e.target) && e.target !== toggle) close();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+      close();
+      toggle.focus();
+    }
+  });
 
-  const header = document.querySelector(".site-header");
-  const cta = document.querySelector(".float-cta");
-  new IntersectionObserver(([en]) => {
-    header.classList.toggle("is-solid", !en.isIntersecting);
-    cta.classList.toggle("is-shown", !en.isIntersecting);
-  }, { threshold: 0.1 }).observe(document.querySelector(".hero"));
+  const button = document.querySelector(".theme");
+  const system = matchMedia("(prefers-color-scheme: dark)");
+  const root = document.documentElement;
+  function sync() {
+    button.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
+  }
+  button.addEventListener("click", () => {
+    root.dataset.theme = root.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem("fsb-theme", root.dataset.theme); } catch {}
+    sync();
+  });
+  system.addEventListener("change", () => {
+    try { if (localStorage.getItem("fsb-theme")) return; } catch {}
+    root.dataset.theme = system.matches ? "dark" : "light";
+    sync();
+  });
+  sync();
 }
 
 function savedLang() {
@@ -188,13 +296,17 @@ document.querySelectorAll("[data-set-lang]").forEach((b) => b.addEventListener("
   applyLang(b.dataset.setLang);
   try { localStorage.setItem("fsb-lang", lang); } catch (e) { /* storage blocked: choice just isn't remembered */ }
 }));
-setupMovies();
+setupMedia();
 setupForm();
-setupScrollEffects();
+setupHeader();
 
 const forced = new URLSearchParams(location.search).get("lang");
 const remembered = savedLang();
 applyLang(LANGS.includes(forced) ? forced : remembered || browserLang() || "ja");
+setupPager("#news ul");
+setupPager(".movie__grid", true);
+setupPager(".feature-list");
+setupPager(".bosses__strip");
 if (!LANGS.includes(forced) && !remembered) {
   countryLang().then((byIp) => { if (byIp && byIp !== lang) applyLang(byIp); });
 }

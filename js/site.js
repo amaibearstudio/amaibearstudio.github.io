@@ -225,7 +225,12 @@ function setupForm() {
     report("sending");
     // An opaque response confirms the request was sent, not that Google accepted it.
     fetch(PREREG_FORM.action, { method: "POST", mode: "no-cors", body })
-      .then(() => { report("formOk"); form.reset(); })
+      .then(() => {
+        report("formOk");
+        form.reset();
+        // GA4 conversion: language only, never the email address.
+        if (typeof gtag === "function") gtag("event", "generate_lead", { form: "prereg", lang });
+      })
       .catch(() => report("formFail"))
       .finally(() => { submit.disabled = false; });
   });

@@ -1,0 +1,85 @@
+/* Extra glyphs absent from the home page's Noto subsets. */
+@font-face{font-family:MingLegal;src:url(assets/serif-legal.woff2) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:HeiLegal;src:url(assets/text-legal.woff2) format('woff2');font-weight:500;font-display:swap}
+:root{--serif:Ming,MingLegal,"Songti TC",Georgia,serif}
+:root:lang(zh-Hant){font-family:Hei,HeiLegal,"PingFang TC",sans-serif}
+
+.masthead {
+  background:linear-gradient(175deg,#bfe8e43d,transparent 65%),
+    var(--sea) center 70% / 100% 145% no-repeat #c5e3e0;
+}
+.topbar{justify-content:space-between}
+.page-title{text-align:center;padding:clamp(25px,3vw,54px) 0 clamp(104px,9vw,144px)}
+.page-title .eyebrow{justify-content:center;letter-spacing:.08em;color:#80551c}
+.page-title h1 {
+  margin:0;font-size:clamp(38px,5vw,78px);letter-spacing:-.035em;
+  line-height:1.18;text-wrap:balance;overflow-wrap:anywhere;
+}
+.page-title h1:is(:lang(zh),:lang(ja),:lang(ko)){letter-spacing:.055em;font-size:clamp(36px,4.3vw,68px)}
+.page-title time,.mail-line{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:18px}
+.page-title time{font-size:15px;letter-spacing:.045em}
+.email,.reference{text-decoration:underline;text-underline-offset:.26em;text-decoration-thickness:1px}
+.email{user-select:all;-webkit-user-select:all;overflow-wrap:anywhere}
+.email:hover,.reference:hover{color:var(--gold)}
+
+main.wrap {
+  max-width:748px;padding:clamp(40px,5vw,82px) 0 clamp(75px,8vw,132px);
+  overflow-wrap:anywhere;counter-reset:entry;
+}
+main h2{font-size:clamp(26px,2.4vw,36px);line-height:1.36;letter-spacing:-.015em}
+main h2:is(:lang(zh),:lang(ja),:lang(ko)){font-size:clamp(23px,2vw,31px);letter-spacing:.055em}
+main p,main h2+p{color:#345956;line-height:1.85;font-size:17px;text-wrap:pretty}
+main p+p,main h2+p{margin-top:.85em}
+main a{display:inline-block;margin-top:14px;color:var(--teal)}
+.reference::after{content:"↗";display:inline-block;margin-left:.4em}
+.intro-text{font-size:clamp(18px,1.5vw,22px);line-height:1.75;color:var(--ink)}
+#policy section{border-top:1px solid #173b3838;margin-top:36px;padding-top:33px}
+#policy h2,summary{display:flex;gap:16px;align-items:baseline;counter-increment:entry}
+#policy h2::before,summary::before {
+  content:counter(entry,decimal-leading-zero);color:var(--gold);
+  font:500 25px/1 Roman,serif;letter-spacing:0;min-width:1.08em;
+}
+
+#faq h2{margin-bottom:26px}
+details{border-top:1px solid #173b3838}
+details:last-child{border-bottom:1px solid #173b3838}
+summary {
+  list-style:none;position:relative;cursor:pointer;padding:22px 28px 22px 0;
+  font:700 22px/1.46 var(--serif);touch-action:manipulation;text-wrap:pretty;
+}
+summary::-webkit-details-marker{display:none}
+summary:focus-visible{outline:3px solid #c48a30;outline-offset:3px}
+summary::after {
+  content:"";position:absolute;right:6px;top:calc(50% - 7px);width:9px;height:9px;
+  border:solid var(--gold);border-width:0 1.6px 1.6px 0;transform:rotate(45deg);
+}
+details[open] summary::after{transform:translate(0,4px) rotate(225deg)}
+details[open]{border-top-color:#ad874c;padding-bottom:26px}
+details[open] summary,summary:hover{color:#855717}
+details[open] summary{padding-bottom:12px}
+details p,details a{margin-left:43px}
+
+@media(max-width:780px) {
+  .masthead{background-size:auto,100% 115%;background-position:center,66% 70%}
+  .page-title{padding:20px 0 95px}
+  .page-title h1{font-size:clamp(30px,9.6vw,48px)}
+  .page-title h1:is(:lang(zh),:lang(ja),:lang(ko)){font-size:clamp(30px,9.2vw,44px)}
+  .page-title h1:lang(ja){font-size:clamp(25px,8.15vw,42px);letter-spacing:0}
+  .page-title h1:lang(de){font-size:clamp(24px,7.8vw,43px)}
+  .page-title time,.mail-line{margin-top:14px;font-size:14px}
+  .mail-line{font-size:15px}
+  main.wrap{padding-top:34px;width:min(87%,580px)}
+  main h2{font-size:clamp(23px,5.85vw,28px)}
+  main p,main h2+p{font-size:16px;line-height:1.8}
+  .intro-text{font-size:17px}
+  #policy section{margin-top:27px;padding-top:25px}
+  #policy h2,summary{gap:12px}
+  #policy h2::before,summary::before{font-size:22px}
+  #faq h2{margin-bottom:20px}
+  summary{font-size:18px;padding:19px 24px 19px 0}
+  details[open]{padding-bottom:22px}
+  details p,details a{margin-left:0}
+}
+@media(max-width:540px) {
+  .masthead{background-size:auto,auto 115%}
+}

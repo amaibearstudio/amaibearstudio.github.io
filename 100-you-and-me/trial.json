@@ -1,0 +1,80 @@
+{
+ "I-04": {
+  "zh-Hant": "你最喜歡喝的飲料是什麼？",
+  "en": "What’s your favorite thing to drink?",
+  "ja": "いちばん好きな飲み物は何？",
+  "zh-Hans": "你最爱喝什么饮料？",
+  "ko": "제일 좋아하는 음료는 뭐예요?",
+  "fr": "C’est quoi, ta boisson préférée ?",
+  "de": "Was trinkst du am liebsten?",
+  "es": "¿Cuál es tu bebida favorita?",
+  "it": "Qual è la tua bevanda preferita?",
+  "pt-BR": "Qual é a sua bebida preferida?",
+  "nl": "Wat drink je het liefst?"
+ },
+ "I-15": {
+  "zh-Hant": "什麼節日讓你覺得最需要有儀式感？",
+  "en": "Which holiday wouldn’t feel right without your usual traditions?",
+  "ja": "お正月やクリスマスみたいな行事で、いちばん過ごし方にこだわるのはどれ？",
+  "zh-Hans": "你觉得过哪个节日最需要仪式感？",
+  "ko": "설날이나 크리스마스처럼 특별한 날 중에 꼭 나만의 방식으로 챙기고 싶은 날은 언제예요?",
+  "fr": "Pour quelle fête tiens-tu le plus à tes petits rituels ?",
+  "de": "Bei welchem Fest sind dir deine kleinen Rituale am wichtigsten?",
+  "es": "¿Qué fiesta no sería lo mismo para ti sin las tradiciones de siempre?",
+  "it": "Per te, quale festa non sarebbe la stessa senza i soliti piccoli riti?",
+  "pt-BR": "Pra você, qual festa perde a graça sem as tradições de sempre?",
+  "nl": "Bij welke feestdag hecht je het meest aan je eigen tradities?"
+ },
+ "I-20": {
+  "zh-Hant": "你收過最感動的禮物是什麼？",
+  "en": "What’s the most touching gift you’ve ever received?",
+  "ja": "もらっていちばん感動したプレゼントは何？",
+  "zh-Hans": "你收到过的礼物里，哪一份最让你感动？",
+  "ko": "지금까지 어떤 선물을 받고 가장 감동했어요?",
+  "fr": "Parmi les cadeaux que tu as reçus, lequel t’a fait le plus chaud au cœur ?",
+  "de": "Welches Geschenk, das du bekommen hast, hat dich am meisten berührt?",
+  "es": "De todos los regalos que has recibido, ¿cuál te emocionó más?",
+  "it": "Tra i regali che hai ricevuto, quale ti ha fatto emozionare di più?",
+  "pt-BR": "De todos os presentes que você já ganhou, qual mais te emocionou?",
+  "nl": "Welk cadeau dat je ooit kreeg, heeft je het meest geraakt?"
+ },
+ "II-01": {
+  "zh-Hant": "你目前認識最久、還有在聯繫的朋友是誰呢？你們怎麼認識的？",
+  "en": "Of the friends you still talk to, who have you known the longest? How did you meet?",
+  "ja": "今も連絡を取ってる友達で、いちばん付き合いが長いのは誰？どうやって知り合ったの？",
+  "zh-Hans": "还在联络的朋友当中，你跟谁认识最久？你们是怎么认识的？",
+  "ko": "지금도 연락하는 친구 중에 가장 오래 알고 지낸 사람은 누구예요? 어떻게 만났어요?",
+  "fr": "De tes amis actuels, qui connais-tu depuis le plus longtemps ? Comment vous vous êtes connus ?",
+  "de": "Mit wem bist du bis heute am längsten befreundet? Wie habt ihr euch kennengelernt?",
+  "es": "¿Con qué amigo llevas más años en contacto? ¿Cómo se conocieron?",
+  "it": "Tra gli amici che senti ancora, chi conosci da più tempo? Come vi siete conosciuti?",
+  "pt-BR": "Dos amigos com quem ainda fala, quem você conhece há mais tempo? Como se conheceram?",
+  "nl": "Met wie ben je al het langst bevriend? Hoe hebben jullie elkaar leren kennen?"
+ },
+ "II-12": {
+  "zh-Hant": "如果沒有任何限制，你最想要怎麼過生日？",
+  "en": "If you could do anything for your birthday, how would you spend it?",
+  "ja": "何でもできるなら、誕生日をどんなふうに過ごしたい？",
+  "zh-Hans": "如果没有任何限制，你最想怎么过生日？",
+  "ko": "아무런 제약이 없다면 생일을 어떻게 보내고 싶어요?",
+  "fr": "Si tout était possible, tu fêterais ton anniversaire comment ?",
+  "de": "Wie würdest du deinen Geburtstag feiern, wenn alles möglich wäre?",
+  "es": "Si pudieras hacer lo que quisieras, ¿cómo celebrarías tu cumpleaños?",
+  "it": "Se potessi fare quello che vuoi, come festeggeresti il tuo compleanno?",
+  "pt-BR": "Se você pudesse fazer qualquer coisa, como comemoraria seu aniversário?",
+  "nl": "Hoe zou je je verjaardag vieren als alles kon?"
+ },
+ "II-14": {
+  "zh-Hant": "朋友做了什麼事情會讓你很生氣？",
+  "en": "What’s something a friend could do that would really make you angry?",
+  "ja": "友達にどんなことをされると、本気で腹が立つ？",
+  "zh-Hans": "朋友做什么事会让你特别生气？",
+  "ko": "친구가 어떤 행동을 하면 정말 화가 나요?",
+  "fr": "Qu’est-ce qui te met vraiment en colère de la part d’un ami ?",
+  "de": "Was können deine Freunde tun, das dich so richtig wütend macht?",
+  "es": "¿Qué puede hacer un amigo para que te enojes de verdad?",
+  "it": "Cosa ti fa proprio arrabbiare se lo fa un amico?",
+  "pt-BR": "O que um amigo pode fazer que te deixa com muita raiva?",
+  "nl": "Wat kunnen je vrienden doen waar je echt boos van wordt?"
+ }
+}

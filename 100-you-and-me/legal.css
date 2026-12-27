@@ -34,7 +34,8 @@ main a{display:inline-block;margin-top:14px;color:var(--teal)}
 .reference::after{content:"↗";display:inline-block;margin-left:.4em}
 .intro-text{font-size:clamp(18px,1.5vw,22px);line-height:1.75;color:var(--ink)}
 #policy section{border-top:1px solid #173b3838;margin-top:36px;padding-top:33px}
-#policy h2,summary{display:flex;gap:16px;align-items:baseline;counter-increment:entry}
+#policy h2,summary{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-items:baseline;counter-increment:entry}
+#policy .en-subtitle,summary .en-subtitle{grid-column:2;margin-top:4px;font-size:16px;letter-spacing:.035em;text-wrap:pretty}
 #policy h2::before,summary::before {
   content:counter(entry,decimal-leading-zero);color:var(--gold);
   font:500 25px/1 Roman,serif;letter-spacing:0;min-width:1.08em;
@@ -73,7 +74,8 @@ details p,details a{margin-left:43px}
   main p,main h2+p{font-size:16px;line-height:1.8}
   .intro-text{font-size:17px}
   #policy section{margin-top:27px;padding-top:25px}
-  #policy h2,summary{gap:12px}
+  #policy h2,summary{column-gap:12px}
+  #policy .en-subtitle,summary .en-subtitle{font-size:min(4.35vw,15px)}
   #policy h2::before,summary::before{font-size:22px}
   #faq h2{margin-bottom:20px}
   summary{font-size:18px;padding:19px 24px 19px 0}

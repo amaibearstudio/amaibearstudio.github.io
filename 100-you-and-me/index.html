@@ -8,11 +8,11 @@
   <meta name="description" content="有些話，從一張卡開始。和朋友或有點心動的人抽一張卡，聽聽彼此平常沒機會說的故事">
   <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
   <link rel="preload" as="image" href="assets/sea.webp">
-  <link rel="preload" as="font" href="assets/serif.woff2?v=12" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=12">
-  <link rel="stylesheet" href="table.css?v=10">
-  <script defer src="locales.js?v=12"></script>
-  <script defer src="app.js?v=12"></script>
+  <link rel="preload" as="font" href="assets/serif.woff2?v=14" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=14">
+  <link rel="stylesheet" href="table.css?v=13">
+  <script defer src="locales.js?v=14"></script>
+  <script defer src="app.js?v=14"></script>
   <script defer src="fan.js?v=10"></script>
 </head>
 <body>
@@ -38,7 +38,7 @@
       <header class="topbar">
         <a class="brand" href="#top"><img src="assets/mark-outline.svg" width="42" height="42" alt=""><span>AmaiBear<span class="studio"> Studio</span></span></a>
         <nav id="nav">
-          <a href="#app" data-t="navApp">App 介紹</a>
+          <a href="#app" data-t="navApp">產品特色</a>
           <a href="#trial" data-t="navTry">試抽卡片</a>
           <a href="#download" data-t="navStore">下載</a>
         </nav>
@@ -54,8 +54,8 @@
 
       <div class="hero-main">
         <div class="intro">
-          <div class="signature" lang="en" data-t="subtitle">100% You &amp; Me</div>
           <h1 id="title">百分之百的你與我</h1>
+          <div class="signature" lang="en" data-t="subtitle">100% You &amp; Me</div>
           <p class="slogan" data-t="slogan">有些話，從一張卡開始</p>
         </div>
         <a class="stage" href="#app" data-label="preview">
@@ -88,34 +88,58 @@
     </section>
 
     <section id="app" aria-labelledby="app-title">
-      <div class="wrap tour">
-        <div class="description">
-          <div class="eyebrow" data-t="navApp"></div>
-          <h2 id="app-title" data-t="about"></h2>
-          <p data-t="lead"></p>
-        </div>
-        <div class="gallery">
-          <div class="columns" aria-hidden="true">
-            <div><img width="342" height="370" data-src="assets/art/II-01.webp" alt=""><img width="342" height="370" data-src="assets/art/I-15.webp" alt=""><img width="342" height="370" data-src="assets/art/II-14.webp" alt=""></div>
-            <div><img width="342" height="370" data-src="assets/art/I-20.webp" alt=""><img width="342" height="370" data-src="assets/art/II-12.webp" alt=""><img width="342" height="370" data-src="assets/art/I-04.webp" alt=""></div>
-          </div>
-          <div class="phone"><div class="screen">
-            <img id="app-shot" width="390" height="844" loading="lazy" alt="">
-            <video id="reel" data-src="assets/art/I-04.mp4" hidden muted playsinline preload="none" loop aria-hidden="true"></video>
-          </div></div>
-          <div class="artwork">
-            <img width="342" height="370" data-src="assets/art/I-15.webp" alt="">
-            <img width="342" height="370" data-src="assets/art/I-20.webp" alt="">
-            <img id="art-shot" width="342" height="370" data-src="assets/art/II-01.webp" alt="">
-            <video id="art-reel" width="342" height="370" data-src="assets/art/II-01.mp4" hidden muted playsinline preload="none" loop aria-hidden="true"></video>
-          </div>
-          <button class="round" id="playback"><svg class="ico"><use href="#play"/></svg></button>
-        </div>
-        <div class="steps" role="group" data-label="preview">
-          <button data-view="art"><span>01</span><strong data-t="illustration"></strong><span data-t="artDescription"></span></button>
-          <button data-view="level"><span>02</span><strong data-t="choose"></strong><span data-t="step1"></span></button>
-          <button data-view="detail"><span>03</span><strong data-t="listen"></strong><span data-t="step2"></span></button>
-          <button data-view="shelf"><span>04</span><strong data-t="collect"></strong><span data-t="step3"></span></button>
+      <div class="wrap">
+        <h2 id="app-title" data-t="navApp">產品特色</h2>
+        <div class="features">
+          <article aria-labelledby="art-title">
+            <div class="feature-visual gallery">
+              <div class="phone"><div class="screen">
+                <img id="collection-shot" width="390" height="844" loading="lazy" alt="">
+              </div></div>
+              <div class="artwork">
+                <img id="art-shot" width="342" height="370" loading="lazy" alt="">
+                <video id="art-reel" width="342" height="370" hidden muted playsinline preload="none" loop aria-hidden="true"></video>
+                <button class="round" id="playback" aria-controls="art-reel"></button>
+              </div>
+            </div>
+            <div class="feature-number" aria-hidden="true">01</div>
+            <h3 id="art-title" data-t="illustration"></h3>
+            <p data-t="artDescription"></p>
+            <div class="art-choices" role="group" aria-labelledby="art-title"></div>
+          </article>
+          <article aria-labelledby="questions-title">
+            <div class="feature-visual depths">
+              <ol class="depth-fan">
+                <li class="print sun"></li>
+                <li class="print crane"></li>
+                <li class="print whale"></li>
+                <li class="print moon"></li>
+                <li class="print rose"></li>
+              </ol>
+            </div>
+            <div class="feature-number" aria-hidden="true">02</div>
+            <h3 id="questions-title" data-t="questionsTitle"></h3>
+            <p data-t="questionsDescription"></p>
+            <a class="try" href="#trial"><svg class="ico"><use href="#cards"/></svg><span data-t="tryNow">試抽一張</span><svg class="ico arrow"><use href="#arrow"/></svg></a>
+          </article>
+          <article aria-labelledby="languages-title">
+            <div class="feature-visual languages">
+              <div class="phone"><div class="screen">
+                <img id="language-shot" width="390" height="844" loading="lazy" alt="">
+              </div></div>
+              <div class="language-preview" role="group" data-label="preview">
+                <svg class="ico" aria-hidden="true"><use href="#globe"/></svg>
+              </div>
+            </div>
+            <div class="feature-number" aria-hidden="true">03</div>
+            <h3 id="languages-title" data-t="languagesTitle"></h3>
+            <p data-t="languagesDescription"></p>
+            <ul class="promises">
+              <li><svg class="ico"><use href="#offline"/></svg><span data-t="offline"></span></li>
+              <li><svg class="ico"><use href="#user"/></svg><span data-t="account"></span></li>
+              <li><svg class="ico"><use href="#shield"/></svg><span data-t="private"></span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>

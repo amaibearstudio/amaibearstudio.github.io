@@ -5,11 +5,11 @@
   const $ = selector => document.querySelector(selector);
   const all = selector => Array.from(document.querySelectorAll(selector));
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  const stages = all('.steps button');
   const reader = $('#reader');
   const theme = $('#theme');
   const ids = ['I-04','I-15','I-20','II-01','II-12','II-14'];
   const roman = ['I','II','III','IV','V'];
+  const englishLevel = i => roman[i] + ' ' + englishCaptions.levels[i];
   const icon = name => '<svg class="ico" aria-hidden="true"><use href="#' + name + '"/></svg>';
   let lang, t;
 
@@ -28,7 +28,9 @@
     $('#home-shot').src = 'assets/screens/' + lang + '-home.webp';
     all('.store').forEach(link => {
       const label = storeURL ? 'App Store' : t.soon;
-      link.querySelector('span').innerHTML = label.replace('App Store','<b>App Store</b>');
+      const caption = link.querySelector('span');
+      caption.innerHTML = label.replace(/(l’)?App Store/,'<b>$&</b>');
+      if (!storeURL) addEnglish(caption, englishCaptions.soon);
       link.setAttribute('aria-label', label);
       if (storeURL) link.href = storeURL;
       else {
@@ -38,14 +40,25 @@
     });
     all('.decks > *').forEach((deck,i) => {
       const back = deck.firstElementChild;
-      if (i >= 2) back.innerHTML = '<span class="round">'+icon('lock')+'</span>';
-      const name = '<strong><b>'+roman[i]+'</b> '+t.levels[i]+(i === 4 ? '<em>18+</em>' : '')+'</strong>';
+      if (i >= 2) back.innerHTML = '<span class="round">'+icon('lock')+'</span>'+(i === 4 ? '<em>18+</em>' : '');
+      const name = '<strong><b>'+roman[i]+'</b> '+t.levels[i]+'</strong>';
       deck.replaceChildren(back);
       deck.insertAdjacentHTML('beforeend',name+'<small>'+(i < 2 ? t.draw+icon('arrow') : t.unlock)+'</small>');
+      addEnglish(deck.querySelector('strong'), englishLevel(i));
     });
-    all('[data-pick]').forEach((button,i) => button.textContent = roman[i] + '  ' + t.levels[i]);
+    all('[data-pick]').forEach((button,i) => {
+      button.textContent = roman[i] + '  ' + t.levels[i];
+      addEnglish(button, englishLevel(i));
+    });
     updateMusic();
-    preview(view);
+    $('#collection-shot').src = 'assets/screens/' + lang + '-shelf.webp';
+    $('#collection-shot').alt = t.collection;
+    all('.depth-fan li').forEach((back,i) => {
+      back.innerHTML = '<span>' + roman[i] + '</span>';
+      back.setAttribute('aria-label',roman[i] + ' ' + t.levels[i]);
+    });
+    previewLanguage(lang);
+    showArtwork(artwork);
   }
 
   const menu = $('#menu');
@@ -79,66 +92,85 @@
   });
   theme.onplay = theme.onpause = updateMusic;
 
-  // Only request a reel when the preview is visible. Stills remain usable offline or with autoplay blocked.
-  const gallery = $('.gallery');
-  const nearby = new IntersectionObserver(entries => {
-    for (const {target, isIntersecting} of entries) {
-      if (!isIntersecting) continue;
-      if (target === gallery) all('.gallery img[data-src]').forEach(img => img.src = img.dataset.src);
-      else target.classList.add('ready');
-      nearby.unobserve(target);
-    }
-  }, {rootMargin:'160px'});
-  nearby.observe(gallery);
-  nearby.observe($('.rose'));
-  const reels = {art:$('#art-reel'), detail:$('#reel')};
-  const playback = $('#playback');
-  let view = stages[0].dataset.view, playing = !motion.matches, cycling = true, visible = false, timer;
-  for (const [key, reel] of Object.entries(reels)) {
-    reel.onplaying = () => { reel.hidden = view !== key };
+  // Keep the language demo independent of the visitor’s site preference.
+  const languageShot = $('#language-shot');
+  const languageChoices = Object.entries(locales).map(([key, strings]) => {
+    const button = document.createElement('button');
+    button.lang = key;
+    button.textContent = shortLanguageName(key);
+    button.setAttribute('aria-label', strings.nativeName);
+    button.setAttribute('aria-controls', languageShot.id);
+    button.onclick = () => previewLanguage(key);
+    $('.language-preview').append(button);
+    return button;
+  });
+  function previewLanguage(key) {
+    languageShot.src = 'assets/screens/' + key + '-home.webp';
+    languageShot.alt = t.preview + ' · ' + locales[key].nativeName;
+    languageChoices.forEach(btn => btn.setAttribute('aria-pressed',String(btn.lang === key)));
   }
-  function preview(next) {
-    gallery.dataset.view = view = next;
-    const selected = stages.find(btn => btn.dataset.view === view);
-    stages.forEach(btn => btn.setAttribute('aria-pressed',String(btn === selected)));
-    const image = view === 'art' ? $('#art-shot') : $('#app-shot');
-    if (view !== 'art') image.src = 'assets/screens/'+lang+'-'+view+'.webp';
-    image.alt = t.preview + ' · ' + selected.querySelector('strong').textContent;
+
+  const still = $('#art-shot'), reel = $('#art-reel'), playback = $('#playback');
+  const choices = ids.map(id => {
+    const button = document.createElement('button');
+    const image = new Image(342,370);
+    image.alt = '';
+    image.loading = 'lazy';
+    image.src = 'assets/art/' + id + '.webp';
+    button.append(image);
+    button.setAttribute('aria-controls','art-shot art-reel');
+    button.onclick = () => showArtwork(id);
+    $('.art-choices').append(button);
+    return button;
+  });
+  let artwork = 'II-01', playing = !motion.matches, visible = false;
+  function showArtwork(id) {
+    if (artwork !== id) {
+      reel.pause();
+      reel.hidden = true;
+    }
+    artwork = id;
+    still.src = 'assets/art/' + id + '.webp';
+    still.alt = t.illustration + ' · ' + id;
+    choices.forEach((btn,i) => {
+      btn.setAttribute('aria-pressed',String(ids[i] === id));
+      btn.setAttribute('aria-label',t.illustration + ' · ' + ids[i]);
+    });
     refresh();
   }
+
+  // Load only the selected clip, and keep its still if autoplay is blocked.
   function refresh() {
-    clearTimeout(timer);
-    const active = visible && playing && !document.hidden && !reader.open;
-    for (const [key, reel] of Object.entries(reels)) {
-      if (active && view === key) {
-        if (!reel.src) reel.src = reel.dataset.src;
-        reel.play().catch(() => {});
-      } else {
-        reel.pause();
-        if (view !== key) reel.hidden = true;
-      }
-    }
-    if (active && cycling) timer = setTimeout(() => {
-      const index = stages.findIndex(btn => btn.dataset.view === view);
-      preview(stages[(index + 1) % stages.length].dataset.view);
-    }, 5500);
+    if (visible && playing && !document.hidden && !reader.open) {
+      const src = 'assets/art/' + artwork + '.mp4';
+      if (reel.getAttribute('src') !== src) reel.src = src;
+      reel.play().catch(error => {
+        if (error.name !== 'AbortError' && reel.getAttribute('src') === src) {
+          playing = false;
+          refresh();
+        }
+      });
+    } else reel.pause();
     playback.setAttribute('aria-label', playing ? t.pauseVideo : t.playVideo);
     playback.innerHTML = icon(playing ? 'pause' : 'play');
   }
-  playback.onclick = () => { cycling = true; playing = !playing; refresh() };
-  stages.forEach(btn => btn.onclick = () => {
-    // Keep a manually selected illustration on screen while its animation plays.
-    cycling = false;
-    playing = !motion.matches && Boolean(reels[btn.dataset.view]);
-    preview(btn.dataset.view);
-  });
+  reel.onplaying = () => { reel.hidden = false };
+  playback.onclick = () => { playing = !playing; refresh() };
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     refresh();
-  },{threshold:.25}).observe(gallery);
+  },{threshold:.25}).observe($('.artwork'));
+  const nearby = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      target.classList.add('ready');
+      nearby.unobserve(target);
+    }
+  }, {rootMargin:'160px'});
+  all('.rose').forEach(back => nearby.observe(back));
   document.addEventListener('visibilitychange', refresh);
   motion.addEventListener('change',() => {
-    playing = !motion.matches && (cycling || Boolean(reels[view]));
+    playing = !motion.matches;
     if (!playing) $('.art video').pause();
     refresh();
   });
@@ -178,6 +210,12 @@
     }
   }
 
+  function setDrawLabel(key) {
+    const caption = draw.querySelector('span');
+    caption.textContent = t[key];
+    addEnglish(caption, englishCaptions[key]);
+  }
+
   async function deal(deck, advance = false) {
     if (busy) return;
     busy = true;
@@ -214,10 +252,13 @@
       if (!current()) return;
       hand.index = index;
       hands.set(level, hand);
-      $('.deck-name').textContent = t.levels[roman.indexOf(level)]+'  '+level;
+      const indexOfLevel = roman.indexOf(level);
+      const name = $('.deck-name');
+      name.textContent = t.levels[indexOfLevel]+'  '+level;
+      addEnglish(name, englishLevel(indexOfLevel));
       showQuestion(id);
       $('#progress').textContent = (index+1)+' / '+hand.order.length;
-      draw.querySelector('span').textContent = index === hand.order.length-1 ? t.again : t.nextCard;
+      setDrawLabel(index === hand.order.length-1 ? 'again' : 'nextCard');
       card.classList.add('shown');
       if (!motion.matches) {
         clip.onplaying = () => { if (current()) clip.hidden = false };
@@ -229,7 +270,7 @@
       data = null;
       $('.draw-tools').classList.add('error');
       $('#progress').textContent = t.error;
-      draw.querySelector('span').textContent = t.retry;
+      setDrawLabel('retry');
     } finally {
       if (current()) { busy = false; draw.disabled = false }
     }
@@ -251,6 +292,7 @@
     busy = false;
     clip.pause();
     card.classList.remove('shown');
+    $('.deck-name').textContent = '';
     $('#question').textContent = $('#progress').textContent = draw.querySelector('span').textContent = '';
     refresh();
   };

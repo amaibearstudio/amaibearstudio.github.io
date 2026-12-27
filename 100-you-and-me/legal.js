@@ -358,8 +358,12 @@ legalCopy['zh-Hant'] = Object.fromEntries(fields.map(node => [node.dataset.copy,
 
 initLanguage((lang, t) => {
   const copy = legalCopy[lang];
-  fields.forEach(node => node.textContent = copy[node.dataset.copy]);
-  const title = document.querySelector('h1').textContent;
+  fields.forEach(node => {
+    const key = node.dataset.copy;
+    node.textContent = copy[key];
+    if (node.matches('h2, summary')) addEnglish(node, legalCopy.en[key]);
+  });
+  const title = t[document.querySelector('h1').dataset.t];
   document.title = title + ' | ' + t.name;
   document.querySelector('meta[name="description"]').content =
     document.querySelector('#policy') ? copy.intro : t.name + ' | ' + copy.faq + ' · amaibearstudio@gmail.com';

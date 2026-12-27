@@ -80,58 +80,65 @@
   theme.onplay = theme.onpause = updateMusic;
 
   // Only request a reel when the preview is visible. Stills remain usable offline or with autoplay blocked.
+  const gallery = $('.gallery');
   const nearby = new IntersectionObserver(entries => {
     for (const {target, isIntersecting} of entries) {
       if (!isIntersecting) continue;
-      if (target.matches('.gallery')) {
-        all('.columns img').forEach(img => img.src = img.dataset.src);
-        $('#app-shot').src = $('#app-shot').dataset.src;
-      } else target.classList.add('ready');
+      if (target === gallery) all('.gallery img[data-src]').forEach(img => img.src = img.dataset.src);
+      else target.classList.add('ready');
       nearby.unobserve(target);
     }
   }, {rootMargin:'160px'});
-  nearby.observe($('.gallery'));
+  nearby.observe(gallery);
   nearby.observe($('.rose'));
-  const reel = $('#reel');
+  const reels = {art:$('#art-reel'), detail:$('#reel')};
   const playback = $('#playback');
-  let view = 'level', playing = !motion.matches, visible = false, timer;
+  let view = stages[0].dataset.view, playing = !motion.matches, cycling = true, visible = false, timer;
+  for (const [key, reel] of Object.entries(reels)) {
+    reel.onplaying = () => { reel.hidden = view !== key };
+  }
   function preview(next) {
-    view = next;
+    gallery.dataset.view = view = next;
     const selected = stages.find(btn => btn.dataset.view === view);
     stages.forEach(btn => btn.setAttribute('aria-pressed',String(btn === selected)));
-    const image = $('#app-shot');
-    image.dataset.src = 'assets/screens/'+lang+'-'+view+'.webp';
-    if (image.hasAttribute('src')) image.src = image.dataset.src;
-    $('#app-shot').alt = t.preview + ' · ' + selected.querySelector('strong').textContent;
+    const image = view === 'art' ? $('#art-shot') : $('#app-shot');
+    if (view !== 'art') image.src = 'assets/screens/'+lang+'-'+view+'.webp';
+    image.alt = t.preview + ' · ' + selected.querySelector('strong').textContent;
     refresh();
   }
   function refresh() {
     clearTimeout(timer);
     const active = visible && playing && !document.hidden && !reader.open;
-    if (view !== 'detail') reel.hidden = true;
-    if (active && view === 'detail') {
-      reel.onplaying = () => { reel.hidden = view !== 'detail' };
-      if (!reel.src) reel.src = 'assets/art/I-04.mp4';
-      reel.play().catch(() => {});
-    } else reel.pause();
-    if (active) timer = setTimeout(() => {
-      preview(({level:'detail',detail:'shelf',shelf:'level'})[view]);
+    for (const [key, reel] of Object.entries(reels)) {
+      if (active && view === key) {
+        if (!reel.src) reel.src = reel.dataset.src;
+        reel.play().catch(() => {});
+      } else {
+        reel.pause();
+        if (view !== key) reel.hidden = true;
+      }
+    }
+    if (active && cycling) timer = setTimeout(() => {
+      const index = stages.findIndex(btn => btn.dataset.view === view);
+      preview(stages[(index + 1) % stages.length].dataset.view);
     }, 5500);
     playback.setAttribute('aria-label', playing ? t.pauseVideo : t.playVideo);
     playback.innerHTML = icon(playing ? 'pause' : 'play');
   }
-  playback.onclick = () => { playing = !playing; refresh() };
+  playback.onclick = () => { cycling = true; playing = !playing; refresh() };
   stages.forEach(btn => btn.onclick = () => {
-    playing = false;
+    // Keep a manually selected illustration on screen while its animation plays.
+    cycling = false;
+    playing = !motion.matches && Boolean(reels[btn.dataset.view]);
     preview(btn.dataset.view);
   });
   new IntersectionObserver(([entry]) => {
     visible = entry.isIntersecting;
     refresh();
-  },{threshold:.25}).observe($('.gallery'));
+  },{threshold:.25}).observe(gallery);
   document.addEventListener('visibilitychange', refresh);
   motion.addEventListener('change',() => {
-    playing = !motion.matches;
+    playing = !motion.matches && (cycling || Boolean(reels[view]));
     if (!playing) $('.art video').pause();
     refresh();
   });

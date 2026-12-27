@@ -1,7 +1,7 @@
-@font-face{font-family:Ming;src:url(assets/serif.woff2?v=10) format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:Ming;src:url(assets/serif.woff2?v=12) format('woff2');font-weight:700;font-display:swap}
 @font-face{font-family:Roman;src:url(assets/display.woff2?v=10) format('woff2');font-display:swap;font-weight:500}
 @font-face{font-family:Script;src:url(assets/script.woff2) format('woff2');font-display:swap}
-@font-face{font-family:Hei;src:url(assets/text.woff2?v=10) format('woff2');font-display:swap;font-weight:500}
+@font-face{font-family:Hei;src:url(assets/text.woff2?v=12) format('woff2');font-display:swap;font-weight:500}
 @font-face{font-family:Hei;src:url(assets/sans.woff2?v=10) format('woff2');font-display:swap;font-weight:600}
 :root {
   --ink:#093f42;
@@ -150,29 +150,44 @@ h1:lang(ko){letter-spacing:.01em;line-height:1.23}
 .stage .phone{position:absolute;width:37%;top:50%;left:50%;transform:translate(-50%,-50%) rotateZ(6deg) rotateY(-7deg) rotateX(3deg)}
 .screen{position:relative;width:100%;aspect-ratio:390/844;overflow:hidden;border-radius:14.5% / 6.7%;background:#c6e0dd}
 .screen img{width:100%;height:100%}
+/* Match the mark in the phone previews without altering the app screenshots. */
+.stage .screen::after,.gallery:is([data-view=level],[data-view=shelf]) .screen::after{
+  content:"";position:absolute;left:45%;top:4.62%;width:10%;aspect-ratio:1;transform:translateY(-50%);
+  background:url(assets/mark-outline.svg) center/81% no-repeat,linear-gradient(#acd8d7,#b1d9d7);
+}
+.stage .screen::after{top:6.33%}
 .stars{color:#fffad5;filter:drop-shadow(0 0 4px #eead35) drop-shadow(0 0 10px white)}
 .stars svg{position:absolute;width:4%;height:5.25%;top:13%;left:22%}
 .stars svg:nth-child(2){top:18%;left:27%;width:1.9%}
 .stars svg:nth-child(3){top:78%;left:77%;width:3.5%}
 .stars svg:nth-child(4){top:25%;left:87%;width:2.5%}
 
-/* The three buttons also act as captions for the preview. */
+/* The feature buttons also act as captions for the preview. */
 #app{overflow:hidden;background:radial-gradient(ellipse 42% 58% at 27% 50%,#e0efea,transparent),var(--paper)}
 .tour{display:grid;grid-template-columns:49% 44%;gap:36px 7%;align-content:center;padding:clamp(96px,10vw,175px) 0;align-items:center}
 .description{align-self:end}
 .description .eyebrow::after,.closing .eyebrow::after{display:none}
 .gallery{position:relative;grid-row:1/3;isolation:isolate;display:grid;place-items:center;width:100%}
 .gallery .phone{width:46%;padding:1.8%}
+.gallery[data-view=art] :is(.columns,.phone){visibility:hidden}
+.artwork{display:none;position:absolute;inset:0;grid-template:100% / 100%;place-items:center}
+.gallery[data-view=art] .artwork{display:grid}
+.artwork>*{grid-area:1/1;width:64%;height:auto;border-radius:6%}
+.artwork img{box-shadow:0 1px #fbe6ac,0 3px #aa7d43,0 14px 28px #36210838}
+.artwork img:first-child{width:46%;justify-self:start;transform:rotate(-13deg) translateY(5%)}
+.artwork img:nth-child(2){width:46%;justify-self:end;transform:rotate(13deg) translateY(5%)}
+#art-shot,#art-reel{z-index:1}
 .columns{position:absolute;inset:0;z-index:-1;display:flex;justify-content:space-between;align-items:center;transform:rotate(-9deg)}
 .columns div{display:grid;gap:17px;width:29%}
 .columns img{width:100%;height:auto;aspect-ratio:342/370;border-radius:7%;box-shadow:0 12px 20px #482d131f}
 #reel{position:absolute;left:6.15%;top:13.15%;width:87.7%;height:43.84%;border-radius:4.6% 4.6% 0 0}
 #playback{position:absolute;right:7%;bottom:0;background:var(--paper);box-shadow:0 3px 12px #0b474124}
 .steps{align-self:start}
-.steps button{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:6px 22px;width:100%;padding:20px 0;text-align:left;border-top:1px solid #173b382d}
+.steps button{display:grid;grid-template-columns:1.6em minmax(0,1fr);align-items:center;gap:6px 22px;width:100%;padding:20px 0;text-align:left;border-top:1px solid #173b382d}
 .steps button:last-child{border-bottom:1px solid #173b382d}
 .steps button>span:first-child{color:var(--gold);font:500 26px/1 Roman,serif}
 .steps button>span:last-child{grid-column:2;font-size:15px}
+.steps:lang(zh) button>span:last-child,.steps:lang(ja) [data-t=artDescription]{text-wrap:balance}
 .steps strong{font-size:22px;display:flex;justify-content:space-between;align-items:center;gap:14px}
 .steps strong::after{content:"";border:solid var(--gold);border-width:1.5px 1.5px 0 0;width:8px;height:8px;flex:none;transform:rotate(45deg);margin-right:8px}
 .steps button[aria-pressed=true] strong::after{transform:rotate(135deg)}
@@ -203,7 +218,7 @@ h1:lang(ko){letter-spacing:.01em;line-height:1.23}
 footer{background:#0a4144;color:var(--paper)}
 footer .wrap{display:flex;align-items:center;justify-content:space-between;gap:26px;padding:47px 0}
 footer .brand{font:700 19px/1.5 var(--serif);letter-spacing:.04em}
-footer .brand img{background:var(--paper);width:38px;padding:5px;border-radius:50%}
+footer .brand img{width:36px}
 footer .round{border-color:#fff6;transform:rotate(180deg)}
 .footer-info{display:grid;justify-items:center;gap:6px}
 .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px;font-size:15px}
@@ -300,8 +315,8 @@ footer small{font:400 13px/1.5 -apple-system,"Segoe UI",sans-serif;letter-spacin
   .gallery .phone{width:49%}
   .columns div{gap:12px}
   .steps{width:100%}
-  .steps button{padding:18px 0}
-  .steps button span:last-child{font-size:15px}
+  .steps button{padding:15px 0;grid-template-columns:1.25em minmax(0,1fr)}
+  .steps button span:last-child{font-size:15px;line-height:1.6}
   .description{text-align:center}
   .description .eyebrow,.closing .eyebrow{justify-content:center}
   .description .eyebrow::after,.closing .eyebrow::after{display:block}

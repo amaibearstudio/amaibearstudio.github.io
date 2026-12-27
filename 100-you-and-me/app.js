@@ -208,6 +208,7 @@
       target.append(line);
       start = end;
     }
+    addEnglish(target, data[id].en);
   }
 
   function setDrawLabel(key) {
@@ -237,7 +238,8 @@
         const response = await fetch('trial.json?v=10');
         if (!response.ok) throw Error();
         const rows = await response.json();
-        if (Object.keys(rows).length !== ids.length || !ids.every(id => typeof rows[id]?.[lang] === 'string')) throw Error();
+        if (Object.keys(rows).length !== ids.length ||
+            !ids.every(id => typeof rows[id]?.[lang] === 'string' && typeof rows[id]?.en === 'string')) throw Error();
         data = rows;
       }
       if (!current()) return;

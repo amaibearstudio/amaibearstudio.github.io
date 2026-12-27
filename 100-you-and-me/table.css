@@ -33,17 +33,21 @@ html:has(#reader[open]){overflow:hidden}
 .card.shown{transform:rotateY(-180deg);transition:transform .56s cubic-bezier(.2,.7,.24,1)}
 .face,.back{backface-visibility:hidden;overflow:hidden;box-shadow:0 2px 4px #361b0a66}
 .back{background-position:inherit;aspect-ratio:auto;transform:translateZ(1px)}
-.face{transform:rotateY(180deg) translateZ(1px);background:linear-gradient(160deg,#fff9eb,#fffdf7 76%,#fce8c5)}
+.face{display:flex;flex-direction:column;transform:rotateY(180deg) translateZ(1px);background:linear-gradient(160deg,#fff9eb,#fffdf7 76%,#fce8c5)}
 .face::after{position:absolute;inset:2.2%;border:1px solid #c69051d6;border-radius:4% / 2.3%;content:"";pointer-events:none}
-.art{height:62.925%;position:relative}
+/* Keep the full illustration unless the translation needs an extra line. */
+.art{flex:1;position:relative}
 .art img,.art video{position:absolute;width:100%;height:100%;object-fit:cover}
-.caption{height:37.075%;padding:4% 7% 5%;text-align:center;display:grid;grid-template-rows:auto 1fr auto;justify-items:center;align-items:center}
-.deck-name{color:var(--accent);font:700 5.2cqw/1.35 var(--serif);display:grid;grid-template-columns:auto auto auto;align-items:center;column-gap:3.2cqw}
+.caption{min-height:37.075%;padding:3% 6% 5%;text-align:center;display:grid;grid-template-rows:auto 1fr auto;row-gap:1.4cqw;justify-items:center;align-items:center}
+.deck-name{color:var(--accent);font:700 5cqw/1.2 var(--serif);display:grid;grid-template-columns:auto auto auto;align-items:center;column-gap:3.2cqw}
 .deck-name::before,.deck-name::after{content:"";width:14cqw;background:#bf8a55;height:1px}
-.deck-name .en-subtitle{grid-area:2/2;margin-top:0;font-size:4.4cqw;line-height:1.1}
-#question{font:700 5.45cqw/1.46 var(--serif);text-wrap:balance}
-#question:is(:lang(zh),:lang(ja)){font-size:6.25cqw;line-break:strict}
-.caption>svg{width:3.1cqw;height:4cqw;color:#c88a3f}
+.deck-name .en-subtitle{grid-area:2/2;margin-top:0;font-size:4.2cqw;line-height:1.1}
+#question{font:700 5.2cqw/1.25 var(--serif);text-wrap:balance;overflow-wrap:anywhere}
+#question:lang(en){font-size:5.45cqw;line-height:1.46}
+#question:is(:lang(zh),:lang(ja)){font-size:6cqw;line-height:1.34;line-break:strict}
+#question span{display:block}
+#question .en-subtitle{margin-top:1.5cqw;font-size:max(11px,4.45cqw);line-height:1.16;letter-spacing:.01em}
+.caption>svg{width:2.4cqw;height:3.1cqw;color:#c88a3f}
 .draw-tools{text-align:center;padding-top:23px}
 #progress{letter-spacing:.15em;font-size:15px;margin-bottom:10px;line-height:1.4}
 .error #progress{letter-spacing:0}
@@ -54,7 +58,7 @@ html:has(#reader[open]){overflow:hidden}
   .switch button{font-size:13px;min-width:0;padding:6px 12px}
   .switch .en-subtitle{font-size:12px}
   .tools .round{width:36px;height:36px}
-  #question{font-size:5.2cqw}
+  #question:lang(en){font-size:5.2cqw}
 }
 @media(max-width:374px){
   .switch button{padding-inline:7px;font-size:12px}
@@ -65,4 +69,3 @@ html:has(#reader[open]){overflow:hidden}
   .draw-tools{padding-top:18px}
   #draw{height:47px}
 }
-#question span{display:block}

@@ -29,3 +29,25 @@ th { width: 30%; color: var(--gold); font-weight: 700; }
 .lg-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem 1.2rem; margin-bottom: .8rem; }
 .lg-foot a { color: var(--muted); text-decoration: none; }
 .lg-foot a:hover { color: var(--gold-hi); text-decoration: underline; }
+
+.guide-page { background-attachment: scroll; background-color: var(--ink); }
+.guide h1 { text-wrap: balance; margin-bottom: 1.25rem; }
+.guide p { margin: 1rem 0; }
+.guide strong, .guide tbody th { color: var(--gold-hi); }
+.guide thead { background: var(--panel); }
+.guide th { width: auto; }
+.guide tbody th, .guide tr > :nth-child(2) { white-space: nowrap; }
+.guide .lg-home { margin-top: 2.5rem; }
+@media (max-width: 520px) {
+  .guide th, .guide td { padding: .5rem .3rem; }
+  .guide thead th:nth-child(2) { white-space: normal; }
+}
+
+.guide-shots { display: flex; justify-content: center; gap: 1.5rem; margin: 1.5rem 0; }
+.guide-shots figure { flex: 1; min-width: 0; max-width: 360px; margin: 0; }
+.guide-shots img { width: 100%; border-radius: .5rem; }
+.guide-shots figcaption { margin-top: .6rem; color: var(--muted); font-size: .9rem; line-height: 1.65; }
+@media (max-width: 680px) {
+  .guide-shots { flex-direction: column; }
+  .guide-shots figure { max-width: none; }
+}

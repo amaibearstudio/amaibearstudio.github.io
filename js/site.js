@@ -40,10 +40,11 @@ let currentHero = 0;
 function applyLang(next) {
   lang = LANGS.includes(next) ? next : "ja";
   document.documentElement.lang = lang;
-  const dict = lang === "zh-Hant" ? ZH_HANT : lang === "zh-Hans" ? ZH_HANS : null;
+  const dict = next === "en" ? BETA_EN : lang === "zh-Hant" ? ZH_HANT : lang === "zh-Hans" ? ZH_HANS : null;
   document.querySelectorAll("[data-i18n]").forEach((el) => {
     const key = el.getAttribute("data-i18n");
     if (!(key in JA)) JA[key] = el.innerHTML;
+    if (key in BETA_EN) el.lang = next === "en" ? "en" : lang;
     el.innerHTML = dict && key in dict ? dict[key] : JA[key];
   });
   const title = { ja: jaTitle, "zh-Hant": "瘋神榜官網｜封神演義直式塔防手遊", "zh-Hans": "疯神榜官网｜封神演义直式塔防手游" };
@@ -306,12 +307,13 @@ setupForm();
 setupHeader();
 
 const forced = new URLSearchParams(location.search).get("lang");
+const hasForcedLang = LANGS.includes(forced) || forced === "en";
 const remembered = savedLang();
-applyLang(LANGS.includes(forced) ? forced : remembered || browserLang() || "ja");
+applyLang(hasForcedLang ? forced : remembered || browserLang() || "ja");
 setupPager("#news ul");
 setupPager(".movie__grid", true);
 setupPager(".feature-list");
 setupPager(".bosses__strip");
-if (!LANGS.includes(forced) && !remembered) {
+if (!hasForcedLang && !remembered) {
   countryLang().then((byIp) => { if (byIp && byIp !== lang) applyLang(byIp); });
 }

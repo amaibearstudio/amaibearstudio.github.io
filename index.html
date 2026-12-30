@@ -79,7 +79,6 @@ try {
     <a class="compact-link" href="#story" data-i18n="story.title">物語</a>
     <a href="#guide" data-i18n="guide.title">攻略</a>
     <a href="#faq">FAQ</a>
-    <a href="press.html" lang="en">Press Kit</a>
     <a class="nav-register" href="#prereg" data-i18n="nav.register">事前登録</a>
   </nav>
   <div class="lang-switch" role="group" aria-label="Language">
@@ -113,8 +112,8 @@ try {
     <div class="news__inner">
       <h2 id="news-h" data-i18n="news.title">お知らせ</h2>
       <ul aria-live="polite">
+        <li><time datetime="2026-12-25">2026-12-25</time> <a href="#prereg-form" data-i18n="news.2">Android版クローズドテスト参加者募集中！公式サイトでGmailアドレスを登録すると参加できます。</a></li>
         <li data-i18n="news.1">公式サイトをオープンしました。</li>
-        <li data-i18n="news.2">クローズドテスト参加者の募集を予定しています。</li>
       </ul>
     </div>
   </section>
@@ -219,10 +218,9 @@ try {
     <div class="section__inner">
       <div class="heading"><span class="heading__en">GUIDE</span><h2 class="heading__jp" id="guide-h" data-i18n="guide.title">攻略</h2></div>
       <div class="guide__grid">
-        <article class="guide-card"><h4 data-i18n="g1.t">はじめての布陣</h4><p data-i18n="g1.b">太鼓で字を引き、合成して、並べる。最初の10分で覚える基本。</p><span class="soon">COMING SOON</span></article>
-        <article class="guide-card"><h4 data-i18n="g2.t">覚醒の組み合わせ表</h4><p data-i18n="g2.b">どの二文字を並べると覚醒するのか。公開済みの英雄から順次掲載。</p><span class="soon">COMING SOON</span></article>
-        <article class="guide-card"><h4 data-i18n="g3.t">第八陣ボス対策</h4><p data-i18n="g3.b">「蒼天の祝福」が発動する前に、どう削り切るか。</p><span class="soon">COMING SOON</span></article>
-        <article class="guide-card"><h4 data-i18n="g4.t">軍階を守るコツ</h4><p data-i18n="g4.b">毎週集計で落ちないための立ち回り。</p><span class="soon">COMING SOON</span></article>
+        <article class="guide-card"><h4 id="guide-first" data-i18n="g1.t">はじめての布陣</h4><p data-i18n="g1.b">矛・弓・車を並べ、哪吒を覚醒させてから荒地を開墾しよう。</p><a class="guide-link" href="guide-first.html" data-i18n="guide.read" aria-labelledby="guide-first read-first" id="read-first">攻略を読む</a></article>
+        <article class="guide-card"><h4 id="guide-awaken" data-i18n="g2.t">覚醒の組み合わせ表</h4><p data-i18n="g2.b">英雄12人の文字札と得意技を一覧で確認し、覚醒しない原因を探ろう。</p><a class="guide-link" href="guide-awaken.html" data-i18n="guide.read" aria-labelledby="guide-awaken read-awaken" id="read-awaken">攻略を読む</a></article>
+        <article class="guide-card"><h4 id="guide-rank" data-i18n="g4.t">軍階を守るコツ</h4><p data-i18n="g4.b">昇格に必要な軍旗の数と、敗北時や毎週月曜の降格ルールを確認しよう。</p><a class="guide-link" href="guide-rank.html" data-i18n="guide.read" aria-labelledby="guide-rank read-rank" id="read-rank">攻略を読む</a></article>
       </div>
     </div>
   </section>
@@ -245,18 +243,12 @@ try {
           <button class="btn" type="submit" disabled data-i18n="form.submit">登録する</button>
           <p class="form-note" id="form-note" role="status" aria-live="polite"></p>
         </form>
-        <ol class="milestones" aria-label="Milestones">
-          <li><span class="seal" data-i18n="ms.n1">1万</span><b data-i18n="ms.1">報酬A</b><span data-i18n="ms.tbd">内容調整中</span></li>
-          <li><span class="seal" data-i18n="ms.n3">3万</span><b data-i18n="ms.2">報酬B</b><span data-i18n="ms.tbd">内容調整中</span></li>
-          <li><span class="seal" data-i18n="ms.n5">5万</span><b data-i18n="ms.3">報酬C</b><span data-i18n="ms.tbd">内容調整中</span></li>
-          <li><span class="seal" data-i18n="ms.n10">10万</span><b data-i18n="ms.4">報酬D</b><span data-i18n="ms.tbd">内容調整中</span></li>
-        </ol>
         <div class="prereg__other">
           <strong data-i18n="prereg.other">関連情報</strong>
           <ul>
             <li data-i18n="prereg.store">Google Play 事前登録／App Store 予約注文<span class="placeholder-tag">準備中</span></li>
             <li><a href="https://x.com/AmaiBearStudio" rel="noopener" target="_blank" data-i18n="prereg.follow">公式X（@AmaiBearStudio）をフォローして最新情報をチェック</a></li>
-            <li data-i18n="prereg.test">クローズドテスト参加者には限定アイテムをプレゼント予定<span class="placeholder-tag">調整中</span></li>
+            <li data-i18n="prereg.test">クローズドテスト参加者は、セーブデータごとに1回「封測元老禮包」を受け取れます。宝貝「乾坤收納袋」「屯田制」が自動で手に入ります。さらに、紫色の武器「青龍戟」「赤霄劍」「八卦杵」「落日弓」から1つを選べます。選択後は変更できません。</li>
           </ul>
         </div>
       </div>
@@ -293,7 +285,6 @@ try {
     <a href="delete.html" data-i18n="l.delete">データ削除</a>
     <a href="support.html" data-i18n="l.support">サポート</a>
     <a href="env.html" data-i18n="l.env">動作環境</a>
-    <a href="press.html" data-i18n="l.press">プレスキット</a>
   </nav>
   <p>© 2026 AmaiBear Studio</p>
 </footer>
